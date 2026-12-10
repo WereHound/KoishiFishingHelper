@@ -117,3 +117,5 @@ affiliated with the game's developers.
 This software is provided as-is, without warranty.
 Users are responsible for complying with the game's
 terms of service and applicable rules.
+
+Use at your own risk.

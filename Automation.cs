@@ -85,10 +85,6 @@ class Automation
 
             List<double> targets = GetPercentages();
 
-            targets[^1] = 100.0;
-
-            detectedTargets?.Report(targets.ToArray());
-
             if (targets.Count == 0)
                 throw new InvalidOperationException(
                     "No percentages detected."
@@ -103,6 +99,10 @@ class Automation
                 throw new InvalidOperationException(
                     $"Invalid OCR total: {targets[^1]:F2}%"
                 );
+
+            targets[^1] = 100.0;
+
+            detectedTargets?.Report(targets.ToArray());
 
             for (int i = 0; i < targets.Count; i++)
             {

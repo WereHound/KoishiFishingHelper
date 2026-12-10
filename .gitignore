@@ -1,0 +1,33 @@
+# .NET build outputs
+bin/
+obj/
+publish/
+publish-test/
+
+# Debugging symbols
+*.pdb
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Personal settings
+settings.json
+
+# OCR debug screenshots
+Perc*.png
+progress.png
+screenshot.png
+DebugProgress.png
+
+# Logs
+*.log
+
+# Windows generated files
+Thumbs.db
+Desktop.ini
+
+# Distribution archives
+*.zip

@@ -1,4 +1,4 @@
-# KoishiFishingHelper
+# Koishi Fishing Helper (Auto Mix +)
 
 A Windows desktop automation tool for the Night Market cooking process in Koishi Fishing.
 

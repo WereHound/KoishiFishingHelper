@@ -36,7 +36,7 @@ class MainForm : Form
     {
         Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
-        Text = "Cooking Automation";
+        Text = "Auto Mix +";
         ClientSize = new Size(450, 600);
         MinimumSize = new Size(400, 300);
         StartPosition = FormStartPosition.CenterScreen;

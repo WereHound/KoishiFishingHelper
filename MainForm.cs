@@ -246,6 +246,29 @@ class MainForm : Form
             v => settings.PulseDelay = (int)v
         );
 
+        // Mouse reliability
+        AddSection("Mouse reliability");
+
+        AddNumericSetting(
+            "Stall timeout (ms)",
+            settings.StallTimeout,
+            100, 5000, 50, 0,
+            v => settings.StallTimeout = (int)v
+        );
+
+        AddNumericSetting(
+            "Maximum mouse retries",
+            settings.MaxMouseRetries,
+            0, 10, 1, 0,
+            v => settings.MaxMouseRetries = (int)v
+        );
+
+        AddNumericSetting(
+            "Mouse retry delay (ms)",
+            settings.MouseRetryDelay,
+            0, 1000, 25, 0,
+            v => settings.MouseRetryDelay = (int)v
+        );
 
         // OCR
         AddSection("OCR");

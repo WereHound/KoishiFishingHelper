@@ -301,32 +301,37 @@ class Automation
 
             if (progress < coarseTarget)
             {
-                sim.Mouse.LeftButtonDown();
-
-                try
+                if (fineAdjustment)
                 {
-                    while (!token.IsCancellationRequested)
-                    {
-                        progress = GetProgress();
-
-                        if (progress >= coarseTarget)
-                            break;
-
-                        if (timer.ElapsedMilliseconds >= settings.Timeout)
-                            throw new TimeoutException("Hold timed out.");
-
-                        Thread.Sleep(settings.PollingDelay);
-                    }
-
-                    // Hold a little longer for the final button.
-                    if (!fineAdjustment && !token.IsCancellationRequested)
-                    {
-                        token.WaitHandle.WaitOne(settings.FinalHoldDelay);
-                    }
+                    HoldWithRetry(coarseTarget);
                 }
-                finally
+                else
                 {
-                    sim.Mouse.LeftButtonUp();
+                    // Keep your existing final button hold logic.
+                    sim.Mouse.LeftButtonDown();
+
+                    try
+                    {
+                        while (!token.IsCancellationRequested)
+                        {
+                            progress = GetProgress();
+
+                            if (progress >= coarseTarget)
+                                break;
+
+                            if (timer.ElapsedMilliseconds >= settings.Timeout)
+                                throw new TimeoutException("Hold timed out.");
+
+                            Thread.Sleep(settings.PollingDelay);
+                        }
+
+                        if (!token.IsCancellationRequested)
+                            token.WaitHandle.WaitOne(settings.FinalHoldDelay);
+                    }
+                    finally
+                    {
+                        sim.Mouse.LeftButtonUp();
+                    }
                 }
             }
 
@@ -413,6 +418,76 @@ class Automation
                 return;
 
             sim.Mouse.LeftButtonClick();
+        }
+
+        void HoldWithRetry(double target)
+        {
+            var timer = Stopwatch.StartNew();
+            var stallTimer = Stopwatch.StartNew();
+
+            double lastProgress = GetProgress();
+            int retries = 0;
+
+            if (lastProgress >= target)
+                return;
+
+            token.ThrowIfCancellationRequested();
+
+            try
+            {
+                sim.Mouse.LeftButtonDown();
+
+                while (!token.IsCancellationRequested)
+                {
+                    double progress = GetProgress();
+
+                    if (progress >= target)
+                        return;
+
+                    if (timer.ElapsedMilliseconds >= settings.Timeout)
+                        throw new TimeoutException("Hold timed out.");
+
+                    // Check whether progress is increasing.
+                    if (progress > lastProgress)
+                    {
+                        lastProgress = progress;
+                        stallTimer.Restart();
+                    }
+
+                    // Retry if the progress bar stops moving.
+                    if (stallTimer.ElapsedMilliseconds >= settings.StallTimeout)
+                    {
+                        sim.Mouse.LeftButtonUp();
+
+                        if (retries >= settings.MaxMouseRetries)
+                            throw new InvalidOperationException(
+                                "Progress stalled after multiple mouse presses."
+                            );
+
+                        retries++;
+
+                        Debug.WriteLine($"Retrying mouse press: {retries}");
+
+                        if (token.WaitHandle.WaitOne(settings.MouseRetryDelay))
+                            return;
+
+                        lastProgress = GetProgress();
+
+                        if (lastProgress >= target)
+                            return;
+
+                        sim.Mouse.LeftButtonDown();
+
+                        stallTimer.Restart();
+                    }
+
+                    Thread.Sleep(settings.PollingDelay);
+                }
+            }
+            finally
+            {
+                sim.Mouse.LeftButtonUp();
+            }
         }
 
     }

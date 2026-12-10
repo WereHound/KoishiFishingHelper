@@ -28,6 +28,11 @@ public class AutomationSettings
     public int MinimumPulse { get; set; } = 150;
     public int PulseDelay { get; set; } = 100;
 
+    // Mouse reliability
+    public int StallTimeout { get; set; } = 750;
+    public int MaxMouseRetries { get; set; } = 3;
+    public int MouseRetryDelay { get; set; } = 100;
+
     // OCR
     public int OcrScale { get; set; } = 4;
 

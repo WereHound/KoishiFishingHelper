@@ -9,7 +9,7 @@ Built with C# and WinForms, using optical character recognition (OCR), pixel ana
 - Automatic percentage recognition using Tesseract OCR.
 - Real-time progress bar detection through pixel analysis.
 - Adaptive mouse holding with fine adjustment for improved accuracy.
-- Automatic detection of one, two, or three cooking targets.
+- Automatic detection of one, two, or three cooking ingredients.
 - Configurable automation parameters through a graphical interface.
 - Target, final progress, and error displays.
 - Configurable sequence repetition.
@@ -31,8 +31,9 @@ No separate .NET installation is required when using the self-contained release.
 2. Launch `KoishiFishingHelper.exe`.
 3. Open the Night Market cooking interface.
 4. Drag the cooking window to the top-right corner of the screen.
-5. Configure the automation parameters and desired repetition count.
-6. Start the automation.
+5. Choose a dish to prepare in-game.
+6. Configure the automation parameters and desired repetition count.
+7. Start the automation.
 
 Avoid moving the mouse or repositioning the cooking interface while automation is running.
 
